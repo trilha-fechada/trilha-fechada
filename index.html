@@ -11384,6 +11384,9 @@ window.BEBELLE_CONFIG = {
     showIndex();
   });
   $("backToLetter").addEventListener("click", function () {
+    if (forumReturn === "intro") {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
     window.BebelleMotion.showScreen(forumReturn);
     if (skipBtn) skipBtn.hidden = false;
     var a = window.__bebelleLetterAudio;
@@ -11461,6 +11464,24 @@ window.BEBELLE_CONFIG = {
     showIndex();
   };
   window.__bebelleOpenForum = function () { $("secretsBtn").click(); }; /* teste automatizado */
+
+  /* rota direta do link público: arquivo.html#forum abre direto no fórum,
+     sem passar pela animação/carta. Voltar leva ao início (abertura). */
+  function openForumDirect() {
+    forumReturn = "intro";
+    $("backToLetter").textContent = "← Voltar para o início";
+    if (skipBtn) skipBtn.hidden = true;
+    var fairy = $("audio");
+    if (fairy && !fairy.paused) fairy.pause();
+    window.BebelleMotion.showScreen("forumScreen");
+    showIndex();
+    try { history.replaceState(null, "", "#forum"); } catch (e) {}
+  }
+  window.__bebelleOpenForumDirect = openForumDirect;
+  if (location.hash === "#forum") {
+    document.addEventListener("DOMContentLoaded", openForumDirect);
+    setTimeout(openForumDirect, 60);
+  }
 })();
 
 </script>
