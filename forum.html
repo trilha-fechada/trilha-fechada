@@ -762,7 +762,7 @@ tr.locked-row.clickable:hover td{background:rgba(46,92,70,.18)}
   </section>
 </main>
 <div id="secretsWrap" hidden></div><div id="letterPaper" hidden></div><button id="secretsBtn" hidden></button><div id="toast" class="toast" role="alert" hidden></div><audio id="audio" preload="none" hidden></audio>
-<script>window.BEBELLE_CONFIG={ENABLE_TEMP_PREVIEW:false,driveLink:'https://drive.google.com/drive/folders/1h5b2uJdg2WMCR5GZFfdW8AHl3QXTOpYx'};
+<script>window.BEBELLE_CONFIG={ENABLE_TEMP_PREVIEW:false,driveLink:'https://drive.google.com/drive/folders/1xApyW9qEprMR-3tyNPRsDxLJRG0q6Mhn'};
 window.BebelleMotion={showScreen:function(id){document.querySelectorAll(".screen").forEach(function(s){var on=s.id===id;s.hidden=!on;s.classList.toggle("active",on);});var sc=document.querySelector("#"+id+" .forum-scroll, #"+id+" .social-scroll");if(sc)sc.scrollTop=0;window.scrollTo(0,0);}};</script>
 <script>
 /* Capítulo segredos — fórum fictício criado para o PROJECT BEBELLE 2027.
@@ -1051,6 +1051,13 @@ window.BebelleMotion={showScreen:function(id){document.querySelectorAll(".screen
   var letterWasPlaying = false;
   function fadeLetterMusic(to, done) {
     var a = window.__bebelleLetterAudio;
+    if (to === 0) { /* forum silencioso: para tudo na hora */
+      window.__bebelleForumOpen = true;
+      if (a && !a.paused) a.pause();
+      var f0 = $("audio"); if (f0 && !f0.paused) f0.pause();
+      if (done) done();
+      return;
+    }
     if (!a) { if (done) done(); return; }
     var step = setInterval(function () {
       a.volume = Math.max(0, Math.min(0.35, a.volume + (to > a.volume ? 0.02 : -0.02)));
@@ -1076,6 +1083,7 @@ window.BebelleMotion={showScreen:function(id){document.querySelectorAll(".screen
     if (forumReturn === "intro") {
       try { history.replaceState(null, "", location.pathname.replace(/forum\.html$/, "")); } catch (e) {}
     }
+    window.__bebelleForumOpen = false;
     window.BebelleMotion.showScreen(forumReturn);
     if (skipBtn) skipBtn.hidden = false;
     var a = window.__bebelleLetterAudio;

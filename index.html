@@ -884,7 +884,7 @@ window.BEBELLE_CONFIG = {
   ENABLE_TEMP_PREVIEW: false,
   /* ARG: link do Google Drive que o visitante_404 manda (fotos e áudios).
      Link real da pasta criado pelo Mata. */
-  driveLink: "https://drive.google.com/drive/folders/1h5b2uJdg2WMCR5GZFfdW8AHl3QXTOpYx",
+  driveLink: "https://drive.google.com/drive/folders/1xApyW9qEprMR-3tyNPRsDxLJRG0q6Mhn",
   /* Frases da carta (texto original do Matheus) por fração da música.
      Ajustadas à energia real do arquivo integrado (180,5 s): versos suaves
      até ~56 s, refrão forte 56–80 s, respiro 80–128 s, clímax 128–168 s,
@@ -11068,7 +11068,7 @@ window.BEBELLE_CONFIG = {
   document.addEventListener("visibilitychange", function () {
     if (!letterAudio) return;
     if (document.hidden) letterAudio.pause(); /* para ao sair */
-    else if (letterShown) { var p = letterAudio.play(); if (p && p.catch) p.catch(function () {}); }
+    else if (letterShown && !window.__bebelleForumOpen && !$("letterScreen").hidden) { var p = letterAudio.play(); if (p && p.catch) p.catch(function () {}); }
   });
   window.addEventListener("pagehide", function () { if (letterAudio) letterAudio.pause(); });
 
@@ -11475,6 +11475,13 @@ window.BEBELLE_CONFIG = {
   var letterWasPlaying = false;
   function fadeLetterMusic(to, done) {
     var a = window.__bebelleLetterAudio;
+    if (to === 0) { /* forum silencioso: para tudo na hora */
+      window.__bebelleForumOpen = true;
+      if (a && !a.paused) a.pause();
+      var f0 = $("audio"); if (f0 && !f0.paused) f0.pause();
+      if (done) done();
+      return;
+    }
     if (!a) { if (done) done(); return; }
     var step = setInterval(function () {
       a.volume = Math.max(0, Math.min(0.35, a.volume + (to > a.volume ? 0.02 : -0.02)));
@@ -11500,6 +11507,7 @@ window.BEBELLE_CONFIG = {
     if (forumReturn === "intro") {
       try { history.replaceState(null, "", location.pathname.replace(/forum\.html$/, "")); } catch (e) {}
     }
+    window.__bebelleForumOpen = false;
     window.BebelleMotion.showScreen(forumReturn);
     if (skipBtn) skipBtn.hidden = false;
     var a = window.__bebelleLetterAudio;
