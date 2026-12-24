@@ -11475,10 +11475,10 @@ window.BEBELLE_CONFIG = {
     if (fairy && !fairy.paused) fairy.pause();
     window.BebelleMotion.showScreen("forumScreen");
     showIndex();
-    try { history.replaceState(null, "", "#forum"); } catch (e) {}
+    try { history.replaceState(null, "", location.search.indexOf("forum") > -1 ? "?forum" : "#forum"); } catch (e) {}
   }
   window.__bebelleOpenForumDirect = openForumDirect;
-  if (location.hash === "#forum") {
+  if (location.hash === "#forum" || new URLSearchParams(location.search).has("forum")) {
     document.addEventListener("DOMContentLoaded", openForumDirect);
     setTimeout(openForumDirect, 60);
   }
@@ -11648,12 +11648,12 @@ window.BEBELLE_CONFIG = {
     var a = window.__bebelleLetterAudio; if (a && !a.paused) a.pause();
     window.BebelleMotion.showScreen("socialScreen");
     show(view || (logged ? "app" : "login"));
-    try { history.replaceState(null, "", "#login"); } catch (e) {}
+    try { history.replaceState(null, "", location.search.indexOf("login") > -1 ? "?login" : "#login"); } catch (e) {}
   }
   window.__bebelleOpenLogin = function () { openSocial("login"); };
 
   /* rota direta da bio: arquivo.html#login abre direto no login */
-  if (location.hash === "#login") {
+  if (location.hash === "#login" || new URLSearchParams(location.search).has("login")) {
     window.addEventListener("DOMContentLoaded", function () { openSocial("login"); });
     setTimeout(function () { openSocial("login"); }, 60);
   }
