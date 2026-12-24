@@ -784,9 +784,9 @@ tr.locked-row.clickable:hover td{background:rgba(46,92,70,.18)}
             <h2>Arquivo da administração</h2>
             <p>Este tema é privado. Digite a senha para entrar.</p>
             <form id="forumPassForm" autocomplete="off">
-              <input id="forumPassInput" type="password" inputmode="numeric" placeholder="senha" aria-label="Senha do tema privado">
+              <input id="forumPassInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="one-time-code" enterkeyhint="go" placeholder="senha" aria-label="Senha do tema privado">
               <p class="forum-pass-error" id="forumPassError" role="alert"></p>
-              <button class="forum-btn" type="submit">Entrar</button>
+              <button class="forum-btn" id="forumPassSubmit" type="submit">Entrar</button>
               <button class="forum-back" id="forumPassCancel" type="button">Cancelar</button>
             </form>
           </div>
@@ -11366,7 +11366,9 @@ window.BEBELLE_CONFIG = {
       "<p>Se um dia alguém ler isso: não fui eu que chamei ele pra mata. Mas eu sei quem chamou. E eu tenho medo de falar.</p>" },
     /* conversa da moderação — link real do YouTube */
   ];
+  var archiveOpenSession = false;
   function archiveUnlocked() {
+    if (archiveOpenSession) return true;
     try { return localStorage.getItem("bebelle_arquivo_aberto_v1") === "1"; } catch (e) { return false; }
   }
 
@@ -11663,18 +11665,38 @@ window.BEBELLE_CONFIG = {
     setTimeout(function () { $("forumPassInput").focus(); }, 60);
   }
   $("forumPassCancel").addEventListener("click", function () { $("forumPass").hidden = true; });
-  $("forumPassForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    if ($("forumPassInput").value.trim() === ARCHIVE_PASS) {
+  function tryArchivePass() {
+    var v = $("forumPassInput").value.replace(/\D/g, "");
+    if (v === ARCHIVE_PASS) {
+      archiveOpenSession = true;
       try { localStorage.setItem("bebelle_arquivo_aberto_v1", "1"); } catch (err) {}
       $("forumPass").hidden = true;
       openThread("privado1");
-    } else {
-      $("forumPassError").textContent = "Senha incorreta. Este arquivo continua fechado.";
-      var card = $("forumPassCard");
-      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
-      $("forumPassInput").select();
+      return true;
     }
+    $("forumPassError").textContent = "Senha incorreta. Este arquivo continua fechado.";
+    var card = $("forumPassCard");
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    try { $("forumPassInput").focus(); $("forumPassInput").select(); } catch (err) {}
+    return false;
+  }
+  $("forumPassForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    tryArchivePass();
+  });
+  /* iOS: nao depender so do submit do form — toque direto no botao,
+     Enter do teclado e entrada automatica ao completar os 5 digitos */
+  var passBtn = $("forumPassSubmit");
+  if (passBtn) passBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+    tryArchivePass();
+  });
+  $("forumPassInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); tryArchivePass(); }
+  });
+  $("forumPassInput").addEventListener("input", function () {
+    var v = this.value.replace(/\D/g, "");
+    if (v.length >= ARCHIVE_PASS.length && v === ARCHIVE_PASS) tryArchivePass();
   });
 
   /* entrar no fórum logado como ele (aba Fórum na conta) */
