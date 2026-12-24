@@ -267,7 +267,7 @@
   .thread-foot{position:sticky;bottom:0;background:#0b141a;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
   .thread-input{background:#1f2c34;color:#8696a0;border-radius:999px;padding:13px 18px;font-size:15px}
 
-  /* ============ PROVA (capela) ============ */
+  /* ============ PROVA (escada secreta) ============ */
   #proofView{min-height:100svh;background:
     radial-gradient(900px 420px at 50% -80px,rgba(90,43,34,.20),transparent 65%),#030504;
     font-family:"Courier New",Courier,monospace}
@@ -663,17 +663,17 @@
       <div class="date-pill">8 de novembro de 2024</div>
       <div class="row eu"><div class="bubble">vou fugir. hoje. sem celular, sem deixar rastro<span class="hora">04:17<span class="ticks">✓✓</span></span></div></div>
       <div class="row eles"><div class="bubble"><span class="quem bia">Bia</span>pra onde, Rogério?<span class="hora">04:19</span></div></div>
-      <div class="row eu"><div class="bubble">pra fazenda abandonada no meio do mato. Monte Alegre, depois de Pedra Selada. lá não passa ninguém, não tem nada em volta, só mata. se eu parar de responder, já era<span class="hora">04:20<span class="ticks">✓✓</span></span></div></div>
+      <div class="row eu"><div class="bubble">pra Salem, Massachusetts, nos EUA. a cidade das bruxas. Casa dos Sete Frontões — House of the Seven Gables. lá ninguém me procura. se eu parar de responder, já era<span class="hora">04:20<span class="ticks">✓✓</span></span></div></div>
       <div class="row eu"><div class="bubble">
         <a class="loc" id="mapsLink" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&amp;query=Fazenda+Monte+Alegre%2C+RJ-161%2C+Pedra+Selada%2C+Resende%2FRJ">
+           href="https://www.google.com/maps/search/?api=1&amp;query=House+of+the+Seven+Gables%2C+115+Derby+Street%2C+Salem%2C+MA+01970%2C+EUA">
           <span class="loc-map"><span class="loc-pin"></span></span>
-          <span class="loc-nome">Fazenda Monte Alegre</span>
-          <span class="loc-end" style="display:block">RJ-161, sentido Bagagem–Capelinha, Pedra Selada, Resende/RJ — casa-grande em ruínas, isolada no meio da mata, no fim de 2 km de estrada de terra</span>
+          <span class="loc-nome">Casa dos Sete Frontões — House of the Seven Gables</span>
+          <span class="loc-end" style="display:block">115 Derby Street, Salem, Massachusetts, EUA — a casa de 1668 na cidade das bruxas, com a escada secreta atrás da parede</span>
           <span class="loc-abrir" style="display:block">Abrir no Google Maps</span>
         </a>
         <span class="hora">04:21<span class="ticks">✓✓</span></span></div></div>
-      <div class="row eu"><div class="bubble">o que eu escondi tá na capela da fazenda, atrás do altar. o código é o número da estrada do endereço aí em cima. só quem lê o endereço inteiro entra<span class="hora">04:22<span class="ticks">✓✓</span></span></div></div>
+      <div class="row eu"><div class="bubble">o que eu escondi tá na escada secreta da Casa dos Sete Frontões, atrás da parede. o código é o número da casa, no endereço aí em cima. só quem lê o endereço inteiro entra<span class="hora">04:22<span class="ticks">✓✓</span></span></div></div>
       <div class="row eu"><div class="bubble">apaguem tudo. não voltem pra pedra. não comentem lá dentro<span class="hora">04:22<span class="ticks">✓✓</span></span></div></div>
       <div class="row eles"><div class="bubble"><span class="quem bia">Bia</span>Rogério??<span class="hora">04:26</span></div></div>
       <div class="row eles"><div class="bubble"><span class="quem bia">Bia</span>responde<span class="hora">04:31</span></div></div>
@@ -684,11 +684,11 @@
       <div class="system-pill" id="chatEnd">Você saiu do grupo</div>
 
       <section class="prova-gate" aria-label="Próxima prova">
-        <p class="pg-tag">A capela da fazenda</p>
-        <p>Ele escondeu alguma coisa atrás do altar.<br>
+        <p class="pg-tag">A escada secreta</p>
+        <p>Ele escondeu alguma coisa atrás da parede da escada secreta.<br>
         O código está no endereço que ele mandou.</p>
         <form id="provaForm" autocomplete="off">
-          <input id="provaInput" type="text" inputmode="numeric" placeholder="···" aria-label="Código da capela">
+          <input id="provaInput" type="text" inputmode="numeric" placeholder="···" aria-label="Código da escada secreta">
           <button type="submit">abrir</button>
         </form>
         <p class="pg-erro" id="provaErro" role="alert"></p>
@@ -741,12 +741,12 @@
   <button type="button" class="n-fechar" id="notifClose" aria-label="Fechar notificação">✕</button>
 </div>
 
-<!-- ================= PROVA: CAPELA ================= -->
+<!-- ================= PROVA: ESCADA SECRETA ================= -->
 <div id="proofView" hidden>
   <main class="proof-wrap">
-    <p class="kicker">fazenda monte alegre · capela · atrás do altar</p>
+    <p class="kicker">casa dos sete frontões · salem · escada secreta</p>
     <h1>o que ele escondeu</h1>
-    <p class="onde">RJ-161 · Pedra Selada · Resende/RJ<br>ninguém passa aqui. foi por isso que ele escolheu.</p>
+    <p class="onde">115 Derby Street · Salem, Massachusetts, EUA<br>a cidade das bruxas. ninguém procura um fugitivo numa casa de 1668. foi por isso que ele escolheu.</p>
     <section class="proof-card" aria-label="Conteúdo da caixa">
       <p>uma caixa de lata, enferrujada, sem cadeado.</p>
       <p>dentro: <b>16 fitas numeradas</b>, uma pra cada vídeo.<br>
@@ -794,8 +794,8 @@
   var threadAvatar = document.getElementById("threadAvatar");
   var notif = document.getElementById("notif");
   var notifClose = document.getElementById("notifClose");
-  /* Codigo escondido no endereco do chat: numero da estrada (RJ-161). */
-  var CODIGO_PROVA = "161";
+  /* Codigo escondido no endereco do chat: numero da casa (115 Derby Street). */
+  var CODIGO_PROVA = "115";
 
   function show(view) {
     gateView.hidden = view !== gateView;
@@ -808,7 +808,7 @@
       : view === chatView ? "ninguém apaga"
       : view === listView ? "Conversas"
       : view === threadView ? threadName.textContent
-      : view === proofView ? "a capela" : "arquivo017";
+      : view === proofView ? "a escada secreta" : "arquivo017";
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
 
@@ -856,36 +856,98 @@
 
   /* ===== conversas dos comparsas / administradores ===== */
   var CONVERSAS = [
-    { id: "bia", nome: "Bia", inicial: "B", cor: "#5b3a5e", hora: "04:31", naoLidas: 2,
-      preview: "responde", status: "online agora",
-      msgs: [["eles", "eu não queria saber disso. eu não queria estar nisso", "09:20"],
-             ["eu", "tarde demais pra todo mundo aqui", "09:21"],
-             ["eles", "Rogério??", "04:26"], ["eles", "responde", "04:31"]] },
-    { id: "rogerio", nome: "Rogério", inicial: "R", cor: "#2a4a3a", hora: "04:22", naoLidas: 0,
-      preview: "apaguem tudo. não voltem pra pedra.", status: "visto por último hoje às 04:22",
-      msgs: [["eu", "vou fugir. hoje. sem celular, sem deixar rastro", "04:17"],
-             ["eu", "pra fazenda abandonada no meio do mato. Monte Alegre, depois de Pedra Selada. lá não passa ninguém, só mata", "04:20"],
-             ["eu", "apaguem tudo. não voltem pra pedra. não comentem lá dentro", "04:22"]] },
+    /* celular do Rogério: "eu" é ele. Bia e Renan SABEM que o 404 é ele.
+       Caio, Luana e Pedro NÃO sabem — e é isso que torna cada conversa perigosa. */
+    { id: "bia", nome: "Bia", inicial: "B", cor: "#5b3a5e", hora: "04:31", naoLidas: 3,
+      preview: "Rogério, responde. por favor", status: "online agora",
+      msgs: [["data", "outubro de 2024", ""],
+             ["eles", "eu vi você logado como visitante_404 ontem. não tenta negar, eu tava do seu lado", "23:12"],
+             ["eu", "e você ficou quieta. como sempre", "23:13"],
+             ["eles", "porque eu tenho medo de você! você acusa você mesmo no fórum, você chora pelo Matheus no Instagram… quem é você de verdade?", "23:14"],
+             ["eu", "sou o cara que sabe o endereço da sua mãe, Bia", "23:15"],
+             ["eles", "não", "23:15"],
+             ["eles", "não coloca ela nisso", "23:16"],
+             ["eu", "então continua quieta. quieta você é linda", "23:17"],
+             ["data", "hoje", ""],
+             ["eles", "a polícia veio aqui em casa. perguntaram dos vídeos. perguntaram de você", "04:24"],
+             ["eles", "eu não falei nada. eu juro. mas eles vão voltar, Rogério", "04:25"],
+             ["eles", "Rogério??", "04:26"],
+             ["eles", "Rogério, responde. por favor", "04:31"]] },
+    { id: "pedro", nome: "pedro_mochila · moderador", inicial: "P", cor: "#4a3a5e", hora: "23:52", naoLidas: 2,
+      preview: "como você sabe que minha janela tá acesa?", status: "online agora",
+      msgs: [["data", "ontem", ""],
+             ["eles", "Rogério, preciso te perguntar uma coisa. sem briga", "23:40"],
+             ["eu", "pergunta", "23:41"],
+             ["eles", "onde você tava às 22h na noite que o Matheus sumiu?", "23:42"],
+             ["eu", "engraçado. foi exatamente isso que o visitante_404 mandou perguntarem", "23:43"],
+             ["eles", "eu sei. e você nunca respondeu", "23:44"],
+             ["eu", "e você, Pedro? onde você tava?", "23:45"],
+             ["eles", "em casa. você sabe disso", "23:46"],
+             ["eu", "sei. sua janela fica acesa até tarde, né", "23:47"],
+             ["eles", "o quê?", "23:48"],
+             ["eu", "bonita a luz dela da rua. dá pra ver você andando de um lado pro outro", "23:49"],
+             ["eles", "Rogério", "23:51"],
+             ["eles", "como você sabe que minha janela tá acesa?", "23:52"]] },
+    { id: "luana", nome: "luana.trilha · moderadora", inicial: "L", cor: "#3a5e52", hora: "23:41", naoLidas: 2,
+      preview: "ele sabe onde eu moro, Rogério", status: "online agora",
+      msgs: [["data", "ontem", ""],
+             ["eles", "o tópico do 404 tá pegando fogo. tem gente te acusando abertamente, Rogério", "23:30"],
+             ["eu", "deixa", "23:31"],
+             ["eles", "deixa?? eu posso apagar o tópico inteiro agora. eu sou moderadora, eu protejo você", "23:32"],
+             ["eu", "não apaga nada. quem apaga parece culpado", "23:33"],
+             ["eles", "esse visitante_404 sabe coisa demais. ele falou da pedra, das 22h, das coisas arrumadas… como se ele tivesse lá", "23:35"],
+             ["eu", "ele tava", "23:36"],
+             ["eles", "você acha que foi ele? que ele pegou o Matheus?", "23:37"],
+             ["eu", "acho que ele tá mais perto do que você imagina", "23:38"],
+             ["eles", "Rogério… ele comentou num post meu agora. falou o nome da minha rua", "23:40"],
+             ["eles", "ele sabe onde eu moro, Rogério", "23:41"],
+             ["eu", "então tranca a porta. e não sai de casa hoje", "23:41"]] },
     { id: "caio", nome: "Caio", inicial: "C", cor: "#2a3f5e", hora: "15:26", naoLidas: 1,
-      preview: "tem câmera do posto de gasolina também…", status: "visto por último ontem às 15:26",
-      msgs: [["eles", "mano… são quantos já? quantos vídeos existem?", "21:19"],
-             ["eles", "tem câmera do posto de gasolina também. seu carro, na noite que ele sumiu", "15:26"]] },
+      preview: "pera. essa frase foi o 404 que escreveu", status: "visto por último ontem às 15:26",
+      msgs: [["data", "outubro de 2024", ""],
+             ["eles", "mano, esse visitante_404 tá te destruindo no fórum. deixa eu rastrear esse cara", "22:10"],
+             ["eu", "não mexe com ele, Caio", "22:11"],
+             ["eles", "por quê? ele sabe da pedra, sabe das 22h. ou ele viu tudo… ou ele fez tudo", "22:12"],
+             ["eu", "ele fez tudo. e tá jogando a culpa em mim", "22:13"],
+             ["eles", "então a gente pega ele. eu descubro quem é, a gente entrega pra polícia e limpa seu nome", "22:14"],
+             ["eu", "ninguém vai entregar ninguém pra polícia", "22:15"],
+             ["data", "ontem", ""],
+             ["eles", "tem câmera do posto de gasolina também. seu carro, na noite que ele sumiu", "15:20"],
+             ["eu", "apaga isso da conversa", "15:21"],
+             ["eles", "apagar por quê? você tava procurando o Matheus, né? fala que tava procurando ele", "15:22"],
+             ["eu", "eu tava onde eu precisava estar. pergunta pra ele onde ele tava às 22h. pergunta e olha ele sorrir", "15:24"],
+             ["eles", "pera. essa frase foi o 404 que escreveu", "15:26"]] },
     { id: "renan", nome: "Renan", inicial: "R", cor: "#5e4a2a", hora: "15:20", naoLidas: 0,
-      preview: "eles já sabem do acesso dele aos vídeos", status: "visto por último ontem às 15:20",
-      msgs: [["eles", "o Matheus viu. ele tinha o link antigo da pasta, baixou os vídeos", "21:25"],
-             ["eles", "me ligaram. perguntaram do Matheus, da pasta, de você", "15:18"],
-             ["eles", "eles já sabem do acesso dele aos vídeos. puxaram o registro da conta", "15:20"]] },
-    { id: "luana", nome: "luana.trilha · moderadora", inicial: "L", cor: "#3a5e52", hora: "23:41", naoLidas: 1,
-      preview: "o tópico do 404 tá pegando fogo…", status: "online agora",
-      msgs: [["eles", "o tópico do 404 tá pegando fogo. tem gente acusando o Rogério abertamente", "23:38"],
-             ["eles", "se ele descobrir que eu li aquilo, apaga tudo. inclusive eu", "23:41"]] },
-    { id: "pedro", nome: "pedro_mochila · moderador", inicial: "P", cor: "#4a3a5e", hora: "23:52", naoLidas: 0,
-      preview: "aqui é perigoso conversar", status: "visto por último ontem às 23:52",
-      msgs: [["eles", "aqui é perigoso conversar… ele pode estar lendo a gente agora", "23:52"]] },
+      preview: "você dorme de porta trancada, Renan?", status: "visto por último ontem às 15:20",
+      msgs: [["data", "outubro de 2024", ""],
+             ["eles", "eu ajudei você a arrumar as coisas dele na pedra. eu não durmo desde aquele dia", "01:12"],
+             ["eu", "você dormia bem quando pegava dinheiro dos vídeos", "01:13"],
+             ["eles", "eu não sabia que era de verdade! você falou que era encenação!", "01:14"],
+             ["eu", "e o Matheus acreditou também. até parar de acreditar", "01:15"],
+             ["eles", "o visitante_404… é você, né. você criou ele pra se livrar", "01:17"],
+             ["eu", "demorou", "01:18"],
+             ["data", "ontem", ""],
+             ["eles", "me ligaram. perguntaram do Matheus, da pasta, de você. eu quero sair disso, Rogério. ou você me paga e eu sumo, ou eu conto tudo", "15:18"],
+             ["eu", "conta. conta quem arrumou a mochila. conta quem apagou a câmera. conta tudo, Renan", "15:19"],
+             ["eu", "você dorme de porta trancada, Renan?", "15:20"]] },
     { id: "visitante", nome: "visitante_404", inicial: "4", cor: "#333333", hora: "22:00", naoLidas: 1,
       preview: "ele ainda espera na pedra. 22h.", status: "online agora",
-      msgs: [["eles", "curioso. as coisas dele estavam tão arrumadas. como se ele tivesse parado. pra esperar alguém.", "22:00"],
+      msgs: [["data", "rascunhos que ele manda pra si mesmo", ""],
+             ["eu", "curioso. as coisas dele estavam tão arrumadas. como se ele tivesse parado. pra esperar alguém.", "22:00"],
+             ["eu", "não confia no Rogério. pergunta pra ele onde ele tava às 22h. pergunta e olha ele sorrir", "22:00"],
+             ["eu", "ninguém desconfia quando eu acuso eu mesmo. eles defendem o Rogério do visitante_404. eles têm medo de mim com medo de mim", "22:01"],
              ["eles", "ele ainda espera na pedra. 22h.", "22:00"]] },
+    { id: "matheus", nome: "Matheus", inicial: "M", cor: "#444444", hora: "14/10/2024", naoLidas: 0,
+      preview: "tô aqui. cadê você", status: "visto por último em 14 de outubro de 2024 às 22:04",
+      msgs: [["data", "14 de outubro de 2024", ""],
+             ["eles", "eu vi os vídeos, Rogério. todos. eu reconheci sua voz", "21:31"],
+             ["eu", "você não sabe o que você viu", "21:33"],
+             ["eles", "sei sim. e já baixei tudo. se eu não voltar hoje, tem gente que recebe", "21:34"],
+             ["eu", "vem na pedra da entrada velha. 22h. eu te mostro a verdade inteira", "21:36"],
+             ["eles", "por que na mata? por que de noite?", "21:37"],
+             ["eu", "porque é lá que a verdade tá enterrada, mano. vem sozinho. leva lanterna. e água", "21:38"],
+             ["eles", "se você tá mentindo pra mim, acabou pra você", "21:40"],
+             ["eles", "tô aqui. cadê você", "22:04"]] },
     { id: "desconhecido", nome: "número desconhecido", inicial: "?", cor: "#3b2a2a", hora: "", naoLidas: 0,
       preview: "—", status: "online agora", msgs: [] }
   ];
@@ -924,6 +986,7 @@
     threadBody.innerHTML =
       '<div class="crypto">🔒 As mensagens são protegidas com criptografia de ponta a ponta.</div>' +
       c.msgs.map(function (m) {
+        if (m[0] === "data") return '<div class="system-pill">' + esc(m[1]) + '</div>';
         var ticks = m[0] === "eu" ? '<span class="ticks">✓✓</span>' : "";
         return '<div class="row ' + m[0] + '"><div class="bubble">' + esc(m[1]) +
           '<span class="hora">' + esc(m[2]) + ticks + '</span></div></div>';
@@ -970,7 +1033,7 @@
     c.naoLidas = conversaAberta === "desconhecido" ? 0 : 3;
     c.msgs = [
       ["eles", "casa caiu pra você.", "agora"],
-      ["eles", "sabemos que você está nesse endereço. Fazenda Monte Alegre, RJ-161, Pedra Selada, Resende. a fazenda abandonada no meio do mato.", "agora"],
+      ["eles", "sabemos que você está nesse endereço. Casa dos Sete Frontões, 115 Derby Street, Salem, Massachusetts, EUA. a cidade das bruxas.", "agora"],
       ["eles", "podem te encontrar aí. sai daí. por favor.", "agora"]
     ];
     /* a conversa nova sobe pro topo da lista */
