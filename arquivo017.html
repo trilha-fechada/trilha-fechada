@@ -9,7 +9,7 @@
 <style>
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  html,body{margin:0;padding:0;overflow-x:hidden}
+  html,body{margin:0;padding:0;overflow-x:clip}
   body{background:#030504;color:#aebbb0;font-family:"Courier New",Courier,monospace;min-height:100%}
   [hidden]{display:none!important}
   button{font-family:inherit}
@@ -217,6 +217,55 @@
     font-size:14px;cursor:pointer;font-family:inherit}
   .prova-gate button:hover,.prova-gate button:focus-visible{background:#007a63;outline:none}
   .prova-gate .pg-erro{min-height:19px;margin:10px 0 0;font-size:13px;color:#ff9a8a}
+
+  /* setinha de sair do grupo: só aparece depois de ler até o fim */
+  .chat-exit{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    background:none;border:1px solid rgba(255,154,138,.55);color:#ff9a8a;border-radius:999px;
+    padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;
+    animation:exitin .5s ease both}
+  .chat-exit:hover,.chat-exit:focus-visible{background:#2a1010;color:#ffd2d2;outline:none}
+  .chat-head:has(.chat-exit:not([hidden])) .chat-icons{display:none}
+  @keyframes exitin{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+
+  /* notificação de mensagem nova (chega 10s depois da setinha) */
+  #notif{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;z-index:80;
+    width:min(520px,94vw);transform:translate(-50%,-140%);transition:transform .45s cubic-bezier(.2,.9,.25,1);
+    background:rgba(31,44,52,.97);color:#e9edef;border:1px solid #2a3942;border-radius:16px;
+    box-shadow:0 18px 50px rgba(0,0,0,.65);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;text-align:left}
+  #notif.show{transform:translate(-50%,0)}
+  #notif .avatar{background:#3b2a2a;color:#ff9a8a;font-weight:700}
+  #notif .n-corpo{flex:1;min-width:0}
+  #notif .n-topo{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#8696a0}
+  #notif .n-nome{font-size:15px;font-weight:600;color:#e9edef}
+  #notif .n-texto{font-size:14px;line-height:1.45;color:#d1d7db;margin-top:2px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #notif .n-fechar{background:none;border:0;color:#8696a0;font-size:16px;cursor:pointer;padding:2px 4px;line-height:1}
+
+  /* ============ LISTA DE CONVERSAS + CONVERSAS (WhatsApp) ============ */
+  #listView,#threadView{background:#05080a;min-height:100svh;
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .list-head{background:#1f2c34;color:#e9edef;display:flex;align-items:center;gap:12px;padding:14px}
+  .list-head .titulo{flex:1;font-size:20px;font-weight:600}
+  .list-busca{margin:12px 14px 4px;background:#1f2c34;color:#8696a0;border-radius:999px;
+    padding:10px 16px;font-size:14.5px}
+  .conv{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:none;border:0;
+    padding:12px 14px;cursor:pointer;font-family:inherit;color:#e9edef}
+  .conv:hover,.conv:focus-visible{background:#182229;outline:none}
+  .conv .avatar{width:50px;height:50px;font-size:19px;font-weight:600;color:#d1d7db}
+  .conv-meio{flex:1;min-width:0;border-bottom:1px solid rgba(134,150,160,.14);padding-bottom:12px}
+  .conv-topo{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .conv-nome{font-size:16.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conv-hora{font-size:12px;color:#8696a0;flex:0 0 auto}
+  .conv-hora.nova{color:#00a884;font-weight:600}
+  .conv-baixo{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:3px}
+  .conv-prev{font-size:14px;color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conv-prev.nova{color:#d1d7db}
+  .badge{flex:0 0 auto;background:#00a884;color:#0b141a;font-size:12px;font-weight:700;
+    min-width:21px;height:21px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+  .list-foot{color:#54656f;text-align:center;font-size:12.5px;padding:22px 18px 34px;line-height:1.7}
+  .thread-foot{position:sticky;bottom:0;background:#0b141a;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  .thread-input{background:#1f2c34;color:#8696a0;border-radius:999px;padding:13px 18px;font-size:15px}
 
   /* ============ PROVA (capela) ============ */
   #proofView{min-height:100svh;background:
@@ -540,6 +589,8 @@
         <div class="membros">Rogério, Caio, Renan, Bia</div>
       </div>
       <div class="chat-icons" aria-hidden="true">⌕&nbsp;&nbsp;⋮</div>
+      <button type="button" class="chat-exit" id="chatExit" hidden
+        aria-label="Sair do grupo e ver as conversas">sair&nbsp;➜</button>
     </header>
 
     <main class="chat-body" id="chatBody" aria-label="Conversa do grupo">
@@ -630,7 +681,7 @@
       <div class="date-pill">9 de novembro de 2024</div>
       <div class="row eles"><div class="bubble apagada"><span class="quem bia">Bia</span>🚫 Esta mensagem foi apagada<span class="hora">07:12</span></div></div>
       <div class="typing" aria-label="alguém está digitando"><span></span><span></span><span></span></div>
-      <div class="system-pill">Você saiu do grupo</div>
+      <div class="system-pill" id="chatEnd">Você saiu do grupo</div>
 
       <section class="prova-gate" aria-label="Próxima prova">
         <p class="pg-tag">A capela da fazenda</p>
@@ -646,6 +697,48 @@
 
     <footer class="chat-foot">Você não pode enviar mensagens para este grupo porque não é mais participante.</footer>
   </div>
+</div>
+
+<!-- ================= LISTA DE CONVERSAS ================= -->
+<div id="listView" hidden>
+  <div class="chat-shell">
+    <header class="list-head">
+      <button type="button" class="chat-back" id="listBack" aria-label="Voltar para o grupo">←</button>
+      <div class="titulo">Conversas</div>
+      <div class="chat-icons" aria-hidden="true">⌕&nbsp;&nbsp;⋮</div>
+    </header>
+    <div class="list-busca" aria-hidden="true">⌕&nbsp; Pesquisar</div>
+    <main id="convList" aria-label="Lista de conversas"></main>
+    <p class="list-foot">🔒 Suas conversas são protegidas com criptografia de ponta a ponta.<br>
+    Ninguém aqui sabe que você está lendo.</p>
+  </div>
+</div>
+
+<!-- ================= CONVERSA INDIVIDUAL ================= -->
+<div id="threadView" hidden>
+  <div class="chat-shell">
+    <header class="chat-head">
+      <button type="button" class="chat-back" id="threadBack" aria-label="Voltar para as conversas">←</button>
+      <div class="avatar" id="threadAvatar" aria-hidden="true">?</div>
+      <div class="chat-title">
+        <div class="nome" id="threadName">conversa</div>
+        <div class="membros" id="threadStatus">online</div>
+      </div>
+      <div class="chat-icons" aria-hidden="true">⌕&nbsp;&nbsp;⋮</div>
+    </header>
+    <main class="chat-body" id="threadBody" aria-label="Conversa"></main>
+    <footer class="thread-foot"><div class="thread-input">Mensagem</div></footer>
+  </div>
+</div>
+
+<!-- notificação que chega 10s depois da setinha de sair -->
+<div id="notif" role="alert" aria-live="assertive" hidden>
+  <div class="avatar" aria-hidden="true">?</div>
+  <div class="n-corpo">
+    <div class="n-topo"><span class="n-nome">número desconhecido</span><span>agora</span></div>
+    <div class="n-texto">casa caiu pra você. sabemos que você está nesse endereço…</div>
+  </div>
+  <button type="button" class="n-fechar" id="notifClose" aria-label="Fechar notificação">✕</button>
 </div>
 
 <!-- ================= PROVA: CAPELA ================= -->
@@ -688,6 +781,19 @@
   var provaInput = document.getElementById("provaInput");
   var provaErro = document.getElementById("provaErro");
   var proofBack = document.getElementById("proofBack");
+  var listView = document.getElementById("listView");
+  var threadView = document.getElementById("threadView");
+  var chatExit = document.getElementById("chatExit");
+  var chatEnd = document.getElementById("chatEnd");
+  var listBack = document.getElementById("listBack");
+  var threadBack = document.getElementById("threadBack");
+  var convList = document.getElementById("convList");
+  var threadBody = document.getElementById("threadBody");
+  var threadName = document.getElementById("threadName");
+  var threadStatus = document.getElementById("threadStatus");
+  var threadAvatar = document.getElementById("threadAvatar");
+  var notif = document.getElementById("notif");
+  var notifClose = document.getElementById("notifClose");
   /* Codigo escondido no endereco do chat: numero da estrada (RJ-161). */
   var CODIGO_PROVA = "161";
 
@@ -696,8 +802,12 @@
     siteView.hidden = view !== siteView;
     chatView.hidden = view !== chatView;
     proofView.hidden = view !== proofView;
+    listView.hidden = view !== listView;
+    threadView.hidden = view !== threadView;
     document.title = view === siteView ? "Histórias da Mata — lendas, sumiços e casos da região"
       : view === chatView ? "ninguém apaga"
+      : view === listView ? "Conversas"
+      : view === threadView ? threadName.textContent
       : view === proofView ? "a capela" : "arquivo017";
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
@@ -744,6 +854,171 @@
     code.focus();
   });
 
+  /* ===== conversas dos comparsas / administradores ===== */
+  var CONVERSAS = [
+    { id: "bia", nome: "Bia", inicial: "B", cor: "#5b3a5e", hora: "04:31", naoLidas: 2,
+      preview: "responde", status: "online agora",
+      msgs: [["eles", "eu não queria saber disso. eu não queria estar nisso", "09:20"],
+             ["eu", "tarde demais pra todo mundo aqui", "09:21"],
+             ["eles", "Rogério??", "04:26"], ["eles", "responde", "04:31"]] },
+    { id: "rogerio", nome: "Rogério", inicial: "R", cor: "#2a4a3a", hora: "04:22", naoLidas: 0,
+      preview: "apaguem tudo. não voltem pra pedra.", status: "visto por último hoje às 04:22",
+      msgs: [["eu", "vou fugir. hoje. sem celular, sem deixar rastro", "04:17"],
+             ["eu", "pra fazenda abandonada no meio do mato. Monte Alegre, depois de Pedra Selada. lá não passa ninguém, só mata", "04:20"],
+             ["eu", "apaguem tudo. não voltem pra pedra. não comentem lá dentro", "04:22"]] },
+    { id: "caio", nome: "Caio", inicial: "C", cor: "#2a3f5e", hora: "15:26", naoLidas: 1,
+      preview: "tem câmera do posto de gasolina também…", status: "visto por último ontem às 15:26",
+      msgs: [["eles", "mano… são quantos já? quantos vídeos existem?", "21:19"],
+             ["eles", "tem câmera do posto de gasolina também. seu carro, na noite que ele sumiu", "15:26"]] },
+    { id: "renan", nome: "Renan", inicial: "R", cor: "#5e4a2a", hora: "15:20", naoLidas: 0,
+      preview: "eles já sabem do acesso dele aos vídeos", status: "visto por último ontem às 15:20",
+      msgs: [["eles", "o Matheus viu. ele tinha o link antigo da pasta, baixou os vídeos", "21:25"],
+             ["eles", "me ligaram. perguntaram do Matheus, da pasta, de você", "15:18"],
+             ["eles", "eles já sabem do acesso dele aos vídeos. puxaram o registro da conta", "15:20"]] },
+    { id: "luana", nome: "luana.trilha · moderadora", inicial: "L", cor: "#3a5e52", hora: "23:41", naoLidas: 1,
+      preview: "o tópico do 404 tá pegando fogo…", status: "online agora",
+      msgs: [["eles", "o tópico do 404 tá pegando fogo. tem gente acusando o Rogério abertamente", "23:38"],
+             ["eles", "se ele descobrir que eu li aquilo, apaga tudo. inclusive eu", "23:41"]] },
+    { id: "pedro", nome: "pedro_mochila · moderador", inicial: "P", cor: "#4a3a5e", hora: "23:52", naoLidas: 0,
+      preview: "aqui é perigoso conversar", status: "visto por último ontem às 23:52",
+      msgs: [["eles", "aqui é perigoso conversar… ele pode estar lendo a gente agora", "23:52"]] },
+    { id: "visitante", nome: "visitante_404", inicial: "4", cor: "#333333", hora: "22:00", naoLidas: 1,
+      preview: "ele ainda espera na pedra. 22h.", status: "online agora",
+      msgs: [["eles", "curioso. as coisas dele estavam tão arrumadas. como se ele tivesse parado. pra esperar alguém.", "22:00"],
+             ["eles", "ele ainda espera na pedra. 22h.", "22:00"]] },
+    { id: "desconhecido", nome: "número desconhecido", inicial: "?", cor: "#3b2a2a", hora: "", naoLidas: 0,
+      preview: "—", status: "online agora", msgs: [] }
+  ];
+  var conversaAberta = null;
+
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderList() {
+    convList.innerHTML = CONVERSAS.map(function (c) {
+      var nova = c.naoLidas > 0;
+      return '<button type="button" class="conv" data-conv="' + c.id + '" aria-label="Abrir conversa com ' + esc(c.nome) + '">' +
+        '<span class="avatar" style="background:' + c.cor + '" aria-hidden="true">' + esc(c.inicial) + '</span>' +
+        '<span class="conv-meio"><span class="conv-topo">' +
+        '<span class="conv-nome">' + esc(c.nome) + '</span>' +
+        '<span class="conv-hora' + (nova ? " nova" : "") + '">' + esc(c.hora) + '</span></span>' +
+        '<span class="conv-baixo"><span class="conv-prev' + (nova ? " nova" : "") + '">' + esc(c.preview) + '</span>' +
+        (nova ? '<span class="badge">' + c.naoLidas + '</span>' : "") +
+        '</span></span></button>';
+    }).join("");
+    Array.prototype.forEach.call(convList.querySelectorAll(".conv"), function (btn) {
+      btn.addEventListener("click", function () { abrirConversa(btn.getAttribute("data-conv")); });
+    });
+  }
+
+  function renderThread(c) {
+    threadName.textContent = c.nome;
+    threadStatus.textContent = c.status;
+    threadAvatar.textContent = c.inicial;
+    threadAvatar.style.background = c.cor;
+    if (!c.msgs.length) {
+      threadBody.innerHTML = '<div class="system-pill">Nenhuma mensagem ainda.<br>Mas ele sabe que você leu até o fim.</div>';
+      return;
+    }
+    threadBody.innerHTML =
+      '<div class="crypto">🔒 As mensagens são protegidas com criptografia de ponta a ponta.</div>' +
+      c.msgs.map(function (m) {
+        var ticks = m[0] === "eu" ? '<span class="ticks">✓✓</span>' : "";
+        return '<div class="row ' + m[0] + '"><div class="bubble">' + esc(m[1]) +
+          '<span class="hora">' + esc(m[2]) + ticks + '</span></div></div>';
+      }).join("");
+  }
+
+  function abrirConversa(id) {
+    var c = null;
+    CONVERSAS.forEach(function (x) { if (x.id === id) c = x; });
+    if (!c) return;
+    conversaAberta = id;
+    c.naoLidas = 0;
+    renderList();
+    renderThread(c);
+    show(threadView);
+    window.scrollTo({ top: document.body.scrollHeight, left: 0, behavior: "instant" });
+  }
+
+  chatExit.addEventListener("click", function () {
+    renderList();
+    show(listView);
+  });
+  listBack.addEventListener("click", function () {
+    conversaAberta = null;
+    show(chatView);
+    chatEnd.scrollIntoView({ block: "center", behavior: "instant" });
+  });
+  threadBack.addEventListener("click", function () {
+    conversaAberta = null;
+    renderList();
+    show(listView);
+  });
+
+  /* ===== leu até o fim: aparece a setinha de sair; 10s depois, a notificação ===== */
+  var setinhaApareceu = false;
+  var notificacaoChegou = false;
+
+  function chegouNotificacao() {
+    if (notificacaoChegou) return;
+    notificacaoChegou = true;
+    var c = CONVERSAS[CONVERSAS.length - 1]; /* número desconhecido */
+    c.hora = "agora";
+    c.preview = "casa caiu pra você. sabemos que você está nesse endereço…";
+    c.naoLidas = conversaAberta === "desconhecido" ? 0 : 3;
+    c.msgs = [
+      ["eles", "casa caiu pra você.", "agora"],
+      ["eles", "sabemos que você está nesse endereço. Fazenda Monte Alegre, RJ-161, Pedra Selada, Resende. a fazenda abandonada no meio do mato.", "agora"],
+      ["eles", "podem te encontrar aí. sai daí. por favor.", "agora"]
+    ];
+    /* a conversa nova sobe pro topo da lista */
+    CONVERSAS.splice(CONVERSAS.length - 1, 1);
+    CONVERSAS.unshift(c);
+    renderList();
+    if (conversaAberta === "desconhecido" && !threadView.hidden) {
+      renderThread(c);
+      window.scrollTo({ top: document.body.scrollHeight, left: 0, behavior: "smooth" });
+    }
+    notif.hidden = false;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { notif.classList.add("show"); });
+    });
+    if (navigator.vibrate) { try { navigator.vibrate([80, 40, 80]); } catch (e) {} }
+  }
+
+  function mostrarSetinha() {
+    if (setinhaApareceu) return;
+    setinhaApareceu = true;
+    chatExit.hidden = false;
+    setTimeout(chegouNotificacao, 10000);
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) mostrarSetinha(); });
+    }, { threshold: 0.6 }).observe(chatEnd);
+  }
+  window.addEventListener("scroll", function () {
+    if (chatView.hidden || setinhaApareceu) return;
+    var fim = document.documentElement.scrollHeight - window.innerHeight;
+    if (fim > 0 && window.scrollY >= fim - 240) mostrarSetinha();
+  }, { passive: true });
+
+  notif.addEventListener("click", function (e) {
+    if (e.target === notifClose) return;
+    notif.classList.remove("show");
+    setTimeout(function () { notif.hidden = true; }, 450);
+    abrirConversa("desconhecido");
+  });
+  notifClose.addEventListener("click", function (e) {
+    e.stopPropagation();
+    notif.classList.remove("show");
+    setTimeout(function () { notif.hidden = true; }, 450);
+  });
+
+  renderList();
   setTimeout(function () { input.focus(); }, 120);
 })();
 </script>
