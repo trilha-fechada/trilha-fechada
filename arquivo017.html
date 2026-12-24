@@ -123,9 +123,22 @@
   .site-footer p{margin:0 auto 8px;max-width:560px;font-size:14px;line-height:1.8;color:#8a977c}
   .site-footer .miudo{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.12em;
     text-transform:uppercase;color:#54634a;margin-top:22px;line-height:2}
-  #code0017{background:none;border:0;padding:2px 4px;margin:0;cursor:pointer;
-    font-family:"Courier New",monospace;font-size:11px;letter-spacing:.12em;color:#54634a}
-  #code0017:hover,#code0017:focus-visible{color:#ff9a8a;outline:1px dotted #7a2e2e;outline-offset:2px}
+  .indice0017{margin:26px auto 4px;max-width:420px;text-align:left;
+    border:1px solid #222e1e;background:#0d120c;padding:14px 16px 6px}
+  .indice0017 h3{font-family:"Courier New",monospace;font-size:10.5px;letter-spacing:.28em;
+    text-transform:uppercase;color:#68775c;margin:0 0 6px;font-weight:normal}
+  .indice0017 ul{margin:0;padding:0;list-style:none}
+  .indice0017 li{display:flex;gap:12px;align-items:baseline;padding:7px 0;
+    border-bottom:1px solid #1a2416;font-size:14px;line-height:1.55;color:#8a977c}
+  .indice0017 li:last-child{border-bottom:0;padding:0}
+  .indice0017 .num{font-family:"Courier New",monospace;font-size:12px;letter-spacing:.14em;color:#54634a}
+  #code0017{display:flex;gap:12px;align-items:baseline;width:calc(100% + 12px);
+    margin:0 -6px;padding:9px 6px;cursor:pointer;text-align:left;
+    background:none;border:0;border-radius:4px;font:inherit;color:#aeb89e}
+  #code0017 .num{color:#c96a5a}
+  #code0017 .rotulo{border-bottom:1px dotted rgba(201,106,90,.55);padding-bottom:1px}
+  #code0017:hover{background:#121a10;color:#e3dcc4}
+  #code0017:focus-visible{outline:1px dotted #c96a5a;outline-offset:2px;background:#121a10}
 
   /* ============ BATE-PAPO (estilo WhatsApp, tema escuro) ============ */
   #chatView{background:#05080a;min-height:100svh;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -191,6 +204,38 @@
     font-size:12.5px;line-height:1.55;text-align:center;padding:8px 14px;border-radius:8px}
   .chat-foot{position:sticky;bottom:0;background:#1f2c34;color:#8696a0;text-align:center;
     font-size:13px;padding:15px 18px calc(15px + env(safe-area-inset-bottom))}
+  .prova-gate{width:min(560px,94%);margin:26px auto 8px;background:#182229;border:1px solid #2a3942;
+    border-radius:10px;padding:18px 18px 16px;color:#e9edef;text-align:center;
+    box-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .prova-gate .pg-tag{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#ff9a8a;margin:0 0 8px}
+  .prova-gate p{margin:0 0 14px;font-size:14px;line-height:1.65;color:#c3ccd1}
+  .prova-gate form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .prova-gate input{width:150px;background:#0b141a;border:1px solid #2a3942;border-radius:8px;
+    color:#e9edef;padding:12px;font-size:18px;text-align:center;letter-spacing:.35em;outline:none;font-family:inherit}
+  .prova-gate input:focus{border-color:#8a3a2a}
+  .prova-gate button{background:#005c4b;border:0;border-radius:8px;color:#e9edef;padding:12px 20px;
+    font-size:14px;cursor:pointer;font-family:inherit}
+  .prova-gate button:hover,.prova-gate button:focus-visible{background:#007a63;outline:none}
+  .prova-gate .pg-erro{min-height:19px;margin:10px 0 0;font-size:13px;color:#ff9a8a}
+
+  /* ============ PROVA (capela) ============ */
+  #proofView{min-height:100svh;background:
+    radial-gradient(900px 420px at 50% -80px,rgba(90,43,34,.20),transparent 65%),#030504;
+    font-family:"Courier New",Courier,monospace}
+  .proof-wrap{width:min(720px,92vw);margin:0 auto;padding:10vh 0 64px}
+  .proof-wrap h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(32px,8vw,52px);
+    color:#e6e2d0;margin:0 0 8px;line-height:1.1}
+  .proof-wrap .onde{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#c96a5a;margin:0 0 34px;line-height:1.9}
+  .proof-card{border:1px solid #2a2018;border-radius:10px;background:#070605;padding:28px 26px;
+    box-shadow:0 30px 80px rgba(0,0,0,.7);font-size:15px;line-height:1.9;color:#b7bfa9}
+  .proof-card p{margin:0 0 16px}
+  .proof-card .riscado{text-decoration:line-through;color:#8a977c}
+  .proof-card .branco{display:block;border-bottom:1px solid #3a4a33;height:1.6em;margin:4px 0 16px;max-width:280px}
+  .proof-card .ultima{color:#ff9a8a;margin-bottom:0}
+  .proof-back{margin-top:28px;background:none;border:1px solid #33503a;color:#c8cec2;border-radius:6px;
+    padding:13px 20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+  .proof-back:hover,.proof-back:focus-visible{background:#10160f;color:#fff;outline:none}
+
   @media(prefers-reduced-motion:reduce){
     .gate-wrap h1,.fog,.typing span{animation:none}
     html{scroll-behavior:auto}
@@ -468,8 +513,18 @@
       <p class="nome">Histórias da Mata</p>
       <p>Arquivo independente de lendas, sumiços e casos não resolvidos da região.
       Atualizado quando há o que contar — e, às vezes, quando é melhor não contar.</p>
-      <p class="miudo">© 2011–2026 Histórias da Mata · todos os relatos guardados<br>
-      arquivo nº <button type="button" id="code0017" aria-label="0017">0017</button></p>
+      <div class="indice0017">
+        <h3>Índice do arquivo</h3>
+        <ul>
+          <li><span class="num">0013</span><span>o rapaz da mochila</span></li>
+          <li><span class="num">0014</span><span>as três gavetas</span></li>
+          <li><span class="num">0015</span><span>o guia da trilha</span></li>
+          <li><button type="button" id="code0017" aria-label="Abrir o arquivo número 0017">
+            <span class="num">0017</span><span class="rotulo">registro retirado do ar</span>
+          </button></li>
+        </ul>
+      </div>
+      <p class="miudo">© 2011–2026 Histórias da Mata · todos os relatos guardados</p>
     </div>
   </footer>
 </div>
@@ -557,16 +612,17 @@
       <div class="date-pill">8 de novembro de 2024</div>
       <div class="row eu"><div class="bubble">vou fugir. hoje. sem celular, sem deixar rastro<span class="hora">04:17<span class="ticks">✓✓</span></span></div></div>
       <div class="row eles"><div class="bubble"><span class="quem bia">Bia</span>pra onde, Rogério?<span class="hora">04:19</span></div></div>
-      <div class="row eu"><div class="bubble">pro Juqueri. vou ficar escondido no hospital abandonado até a poeira baixar. se eu parar de responder, já era<span class="hora">04:20<span class="ticks">✓✓</span></span></div></div>
+      <div class="row eu"><div class="bubble">pra fazenda abandonada no meio do mato. Monte Alegre, depois de Pedra Selada. lá não passa ninguém, não tem nada em volta, só mata. se eu parar de responder, já era<span class="hora">04:20<span class="ticks">✓✓</span></span></div></div>
       <div class="row eu"><div class="bubble">
         <a class="loc" id="mapsLink" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&amp;query=Hospital+Psiqui%C3%A1trico+do+Juqueri%2C+Franco+da+Rocha%2FSP">
+           href="https://www.google.com/maps/search/?api=1&amp;query=Fazenda+Monte+Alegre%2C+RJ-161%2C+Pedra+Selada%2C+Resende%2FRJ">
           <span class="loc-map"><span class="loc-pin"></span></span>
-          <span class="loc-nome">Hospital Psiquiátrico do Juqueri</span>
-          <span class="loc-end" style="display:block">Franco da Rocha/SP — hospital psiquiátrico abandonado</span>
+          <span class="loc-nome">Fazenda Monte Alegre</span>
+          <span class="loc-end" style="display:block">RJ-161, sentido Bagagem–Capelinha, Pedra Selada, Resende/RJ — casa-grande em ruínas, isolada no meio da mata, no fim de 2 km de estrada de terra</span>
           <span class="loc-abrir" style="display:block">Abrir no Google Maps</span>
         </a>
         <span class="hora">04:21<span class="ticks">✓✓</span></span></div></div>
+      <div class="row eu"><div class="bubble">o que eu escondi tá na capela da fazenda, atrás do altar. o código é o número da estrada do endereço aí em cima. só quem lê o endereço inteiro entra<span class="hora">04:22<span class="ticks">✓✓</span></span></div></div>
       <div class="row eu"><div class="bubble">apaguem tudo. não voltem pra pedra. não comentem lá dentro<span class="hora">04:22<span class="ticks">✓✓</span></span></div></div>
       <div class="row eles"><div class="bubble"><span class="quem bia">Bia</span>Rogério??<span class="hora">04:26</span></div></div>
       <div class="row eles"><div class="bubble"><span class="quem bia">Bia</span>responde<span class="hora">04:31</span></div></div>
@@ -575,10 +631,42 @@
       <div class="row eles"><div class="bubble apagada"><span class="quem bia">Bia</span>🚫 Esta mensagem foi apagada<span class="hora">07:12</span></div></div>
       <div class="typing" aria-label="alguém está digitando"><span></span><span></span><span></span></div>
       <div class="system-pill">Você saiu do grupo</div>
+
+      <section class="prova-gate" aria-label="Próxima prova">
+        <p class="pg-tag">A capela da fazenda</p>
+        <p>Ele escondeu alguma coisa atrás do altar.<br>
+        O código está no endereço que ele mandou.</p>
+        <form id="provaForm" autocomplete="off">
+          <input id="provaInput" type="text" inputmode="numeric" placeholder="···" aria-label="Código da capela">
+          <button type="submit">abrir</button>
+        </form>
+        <p class="pg-erro" id="provaErro" role="alert"></p>
+      </section>
     </main>
 
     <footer class="chat-foot">Você não pode enviar mensagens para este grupo porque não é mais participante.</footer>
   </div>
+</div>
+
+<!-- ================= PROVA: CAPELA ================= -->
+<div id="proofView" hidden>
+  <main class="proof-wrap">
+    <p class="kicker">fazenda monte alegre · capela · atrás do altar</p>
+    <h1>o que ele escondeu</h1>
+    <p class="onde">RJ-161 · Pedra Selada · Resende/RJ<br>ninguém passa aqui. foi por isso que ele escolheu.</p>
+    <section class="proof-card" aria-label="Conteúdo da caixa">
+      <p>uma caixa de lata, enferrujada, sem cadeado.</p>
+      <p>dentro: <b>16 fitas numeradas</b>, uma pra cada vídeo.<br>
+      a 17ª não está na caixa. a 17ª ainda está na câmera.</p>
+      <p>embaixo das fitas, uma folha dobrada. uma lista de nomes,
+      escrita à mão, um embaixo do outro. o último nome riscado é:</p>
+      <p class="riscado">Matheus</p>
+      <p>e embaixo dele, um espaço em branco, esperando o próximo nome.</p>
+      <span class="branco" aria-hidden="true"></span>
+      <p class="ultima">não comenta lá dentro.</p>
+    </section>
+    <button type="button" class="proof-back" id="proofBack">← voltar pra conversa</button>
+  </main>
 </div>
 
 <script>
@@ -589,19 +677,28 @@
   var gateView = document.getElementById("gateView");
   var siteView = document.getElementById("siteView");
   var chatView = document.getElementById("chatView");
+  var proofView = document.getElementById("proofView");
   var form = document.getElementById("senhaForm");
   var input = document.getElementById("senhaInput");
   var error = document.getElementById("senhaError");
   var portao = document.getElementById("portao");
   var code = document.getElementById("code0017");
   var chatBack = document.getElementById("chatBack");
+  var provaForm = document.getElementById("provaForm");
+  var provaInput = document.getElementById("provaInput");
+  var provaErro = document.getElementById("provaErro");
+  var proofBack = document.getElementById("proofBack");
+  /* Codigo escondido no endereco do chat: numero da estrada (RJ-161). */
+  var CODIGO_PROVA = "161";
 
   function show(view) {
     gateView.hidden = view !== gateView;
     siteView.hidden = view !== siteView;
     chatView.hidden = view !== chatView;
+    proofView.hidden = view !== proofView;
     document.title = view === siteView ? "Histórias da Mata — lendas, sumiços e casos da região"
-      : view === chatView ? "ninguém apaga" : "arquivo017";
+      : view === chatView ? "ninguém apaga"
+      : view === proofView ? "a capela" : "arquivo017";
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
 
@@ -621,7 +718,24 @@
 
   code.addEventListener("click", function () {
     show(chatView);
-    chatBack.focus();
+    chatBack.focus({preventScroll:true});
+  });
+
+  provaForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (provaInput.value.trim() === CODIGO_PROVA) {
+      provaErro.textContent = "";
+      show(proofView);
+      proofBack.focus({preventScroll:true});
+    } else {
+      provaErro.textContent = "código errado. lê o endereço de novo, inteiro.";
+      provaInput.select();
+    }
+  });
+
+  proofBack.addEventListener("click", function () {
+    show(chatView);
+    provaForm.scrollIntoView({ block: "center", behavior: "instant" });
   });
 
   chatBack.addEventListener("click", function () {
