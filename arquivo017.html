@@ -204,19 +204,6 @@
     font-size:12.5px;line-height:1.55;text-align:center;padding:8px 14px;border-radius:8px}
   .chat-foot{position:sticky;bottom:0;background:#1f2c34;color:#8696a0;text-align:center;
     font-size:13px;padding:15px 18px calc(15px + env(safe-area-inset-bottom))}
-  .prova-gate{width:min(560px,94%);margin:26px auto 8px;background:#182229;border:1px solid #2a3942;
-    border-radius:10px;padding:18px 18px 16px;color:#e9edef;text-align:center;
-    box-shadow:0 1px 2px rgba(0,0,0,.4)}
-  .prova-gate .pg-tag{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#ff9a8a;margin:0 0 8px}
-  .prova-gate p{margin:0 0 14px;font-size:14px;line-height:1.65;color:#c3ccd1}
-  .prova-gate form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-  .prova-gate input{width:150px;background:#0b141a;border:1px solid #2a3942;border-radius:8px;
-    color:#e9edef;padding:12px;font-size:18px;text-align:center;letter-spacing:.35em;outline:none;font-family:inherit}
-  .prova-gate input:focus{border-color:#8a3a2a}
-  .prova-gate button{background:#005c4b;border:0;border-radius:8px;color:#e9edef;padding:12px 20px;
-    font-size:14px;cursor:pointer;font-family:inherit}
-  .prova-gate button:hover,.prova-gate button:focus-visible{background:#007a63;outline:none}
-  .prova-gate .pg-erro{min-height:19px;margin:10px 0 0;font-size:13px;color:#ff9a8a}
 
   /* setinha de sair do grupo: só aparece depois de ler até o fim */
   .chat-exit{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
@@ -267,23 +254,50 @@
   .thread-foot{position:sticky;bottom:0;background:#0b141a;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
   .thread-input{background:#1f2c34;color:#8696a0;border-radius:999px;padding:13px 18px;font-size:15px}
 
-  /* ============ PROVA (escada secreta) ============ */
-  #proofView{min-height:100svh;background:
-    radial-gradient(900px 420px at 50% -80px,rgba(90,43,34,.20),transparent 65%),#030504;
-    font-family:"Courier New",Courier,monospace}
-  .proof-wrap{width:min(720px,92vw);margin:0 auto;padding:10vh 0 64px}
-  .proof-wrap h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(32px,8vw,52px);
-    color:#e6e2d0;margin:0 0 8px;line-height:1.1}
-  .proof-wrap .onde{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#c96a5a;margin:0 0 34px;line-height:1.9}
-  .proof-card{border:1px solid #2a2018;border-radius:10px;background:#070605;padding:28px 26px;
-    box-shadow:0 30px 80px rgba(0,0,0,.7);font-size:15px;line-height:1.9;color:#b7bfa9}
-  .proof-card p{margin:0 0 16px}
-  .proof-card .riscado{text-decoration:line-through;color:#8a977c}
-  .proof-card .branco{display:block;border-bottom:1px solid #3a4a33;height:1.6em;margin:4px 0 16px;max-width:280px}
-  .proof-card .ultima{color:#ff9a8a;margin-bottom:0}
-  .proof-back{margin-top:28px;background:none;border:1px solid #33503a;color:#c8cec2;border-radius:6px;
-    padding:13px 20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:inherit}
-  .proof-back:hover,.proof-back:focus-visible{background:#10160f;color:#fff;outline:none}
+  /* ============ NOTÍCIA URGENTE (jornal da cidade) ============ */
+  #newsView{background:#111;min-height:100svh;font-family:Georgia,"Times New Roman",serif}
+  .news-wrap{width:min(820px,100vw);margin:0 auto;background:#f4efe2;color:#1a1712;
+    min-height:100svh;padding:26px clamp(18px,5vw,54px) 54px;box-shadow:0 0 60px rgba(0,0,0,.8)}
+  .news-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-family:"Courier New",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:#6b6252;border-bottom:1px solid #c9c0a8;padding-bottom:10px}
+  .news-mast{text-align:center;font-size:clamp(34px,8vw,58px);line-height:1;margin:18px 0 6px;
+    font-weight:700;letter-spacing:.01em}
+  .news-slogan{text-align:center;font-style:italic;color:#6b6252;margin:0 0 16px;font-size:14px}
+  .news-rule{border-top:4px double #1a1712;margin-bottom:18px}
+  .urgente{display:inline-block;background:#b00020;color:#fff;font-family:Arial,sans-serif;
+    font-weight:800;letter-spacing:.22em;font-size:13px;padding:7px 12px;text-transform:uppercase}
+  .news-wrap h1{font-size:clamp(30px,6.4vw,50px);line-height:1.08;margin:14px 0 12px}
+  .news-sub{font-size:clamp(17px,3.4vw,21px);line-height:1.5;color:#3d372c;margin:0 0 16px}
+  .news-byline{font-family:"Courier New",monospace;font-size:11.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:#6b6252;border-top:1px solid #c9c0a8;border-bottom:1px solid #c9c0a8;
+    padding:9px 0;margin:0 0 20px}
+  .news-wrap p{font-size:17px;line-height:1.78;margin:0 0 16px}
+  .news-wrap h2{font-size:24px;margin:28px 0 10px}
+  .news-wrap ul{font-size:16.5px;line-height:1.75;margin:0 0 16px;padding-left:22px}
+  .carta-box{border:2px solid #1a1712;background:#ece4cf;padding:22px;margin:28px 0 8px;text-align:center}
+  .carta-box .tag{font-family:"Courier New",monospace;font-size:11px;letter-spacing:.24em;
+    text-transform:uppercase;color:#b00020;margin:0 0 8px}
+  .carta-box p{margin:0 0 16px}
+  #cartaLink{display:inline-block;background:#1a1712;color:#f4efe2;text-decoration:none;
+    font-family:Arial,sans-serif;font-weight:700;font-size:15px;padding:14px 22px;border-radius:6px}
+  #cartaLink:hover,#cartaLink:focus-visible{background:#b00020;outline:none}
+  #cartaNota{font-size:13.5px;color:#6b6252;margin:12px 0 0;min-height:18px}
+  .news-back{margin-top:26px;background:none;border:1px solid #1a1712;color:#1a1712;border-radius:6px;
+    padding:12px 18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:"Courier New",monospace}
+  /* notificação de notícia */
+  #newsNotif{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;z-index:90;
+    width:min(520px,94vw);transform:translate(-50%,-150%);transition:transform .45s cubic-bezier(.2,.9,.25,1);
+    background:#fff;color:#1a1712;border:1px solid #ddd;border-left:6px solid #b00020;border-radius:16px;
+    box-shadow:0 18px 50px rgba(0,0,0,.65);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;text-align:left}
+  #newsNotif.show{transform:translate(-50%,0)}
+  #newsNotif .avatar{background:#b00020;color:#fff;font-weight:800}
+  #newsNotif .n-corpo{flex:1;min-width:0}
+  #newsNotif .n-topo{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#777}
+  #newsNotif .n-nome{font-size:15px;font-weight:700}
+  #newsNotif .n-texto{font-size:14px;line-height:1.45;color:#333;margin-top:2px}
+  #newsNotif .n-fechar{background:none;border:0;color:#777;font-size:16px;cursor:pointer;padding:2px 4px;line-height:1}
 
   @media(prefers-reduced-motion:reduce){
     .gate-wrap h1,.fog,.typing span{animation:none}
@@ -673,7 +687,7 @@
           <span class="loc-abrir" style="display:block">Abrir no Google Maps</span>
         </a>
         <span class="hora">04:21<span class="ticks">✓✓</span></span></div></div>
-      <div class="row eu"><div class="bubble">o que eu escondi tá na escada secreta da Casa dos Sete Frontões, atrás da parede. o código é o número da casa, no endereço aí em cima. só quem lê o endereço inteiro entra<span class="hora">04:22<span class="ticks">✓✓</span></span></div></div>
+      <div class="row eu"><div class="bubble">o que eu escondi tá na escada secreta da Casa dos Sete Frontões, atrás da parede. ninguém acha aquilo. ninguém<span class="hora">04:22<span class="ticks">✓✓</span></span></div></div>
       <div class="row eu"><div class="bubble">apaguem tudo. não voltem pra pedra. não comentem lá dentro<span class="hora">04:22<span class="ticks">✓✓</span></span></div></div>
       <div class="row eles"><div class="bubble"><span class="quem bia">Bia</span>Rogério??<span class="hora">04:26</span></div></div>
       <div class="row eles"><div class="bubble"><span class="quem bia">Bia</span>responde<span class="hora">04:31</span></div></div>
@@ -683,16 +697,6 @@
       <div class="typing" aria-label="alguém está digitando"><span></span><span></span><span></span></div>
       <div class="system-pill" id="chatEnd">Você saiu do grupo</div>
 
-      <section class="prova-gate" aria-label="Próxima prova">
-        <p class="pg-tag">A escada secreta</p>
-        <p>Ele escondeu alguma coisa atrás da parede da escada secreta.<br>
-        O código está no endereço que ele mandou.</p>
-        <form id="provaForm" autocomplete="off">
-          <input id="provaInput" type="text" inputmode="numeric" placeholder="···" aria-label="Código da escada secreta">
-          <button type="submit">abrir</button>
-        </form>
-        <p class="pg-erro" id="provaErro" role="alert"></p>
-      </section>
     </main>
 
     <footer class="chat-foot">Você não pode enviar mensagens para este grupo porque não é mais participante.</footer>
@@ -736,29 +740,92 @@
   <div class="avatar" aria-hidden="true">?</div>
   <div class="n-corpo">
     <div class="n-topo"><span class="n-nome">número desconhecido</span><span>agora</span></div>
-    <div class="n-texto">casa caiu pra você. sabemos que você está nesse endereço…</div>
+    <div class="n-texto">Rogério, aqui é a inteligência. sabemos onde você está…</div>
   </div>
   <button type="button" class="n-fechar" id="notifClose" aria-label="Fechar notificação">✕</button>
 </div>
 
-<!-- ================= PROVA: ESCADA SECRETA ================= -->
-<div id="proofView" hidden>
-  <main class="proof-wrap">
-    <p class="kicker">casa dos sete frontões · salem · escada secreta</p>
-    <h1>o que ele escondeu</h1>
-    <p class="onde">115 Derby Street · Salem, Massachusetts, EUA<br>a cidade das bruxas. ninguém procura um fugitivo numa casa de 1668. foi por isso que ele escolheu.</p>
-    <section class="proof-card" aria-label="Conteúdo da caixa">
-      <p>uma caixa de lata, enferrujada, sem cadeado.</p>
-      <p>dentro: <b>16 fitas numeradas</b>, uma pra cada vídeo.<br>
-      a 17ª não está na caixa. a 17ª ainda está na câmera.</p>
-      <p>embaixo das fitas, uma folha dobrada. uma lista de nomes,
-      escrita à mão, um embaixo do outro. o último nome riscado é:</p>
-      <p class="riscado">Matheus</p>
-      <p>e embaixo dele, um espaço em branco, esperando o próximo nome.</p>
-      <span class="branco" aria-hidden="true"></span>
-      <p class="ultima">não comenta lá dentro.</p>
+<!-- notificação de notícia urgente (chega depois da conversa da inteligência) -->
+<div id="newsNotif" role="alert" aria-live="assertive" hidden>
+  <div class="avatar" aria-hidden="true">!</div>
+  <div class="n-corpo">
+    <div class="n-topo"><span class="n-nome">🚨 Jornal da Cidade · URGENTE</span><span>agora</span></div>
+    <div class="n-texto">Assassino de Matheus é revelado — e investigado por vários outros assassinatos. Polícia encontra esconderijo, itens e uma carta…</div>
+  </div>
+  <button type="button" class="n-fechar" id="newsNotifClose" aria-label="Fechar notificação de notícia">✕</button>
+</div>
+
+<!-- ================= NOTÍCIA URGENTE ================= -->
+<div id="newsView" hidden>
+  <main class="news-wrap">
+    <div class="news-top"><span>Edição extraordinária</span><span>Salem · Massachusetts · EUA</span></div>
+    <p class="news-mast">Jornal da Cidade</p>
+    <p class="news-slogan">A verdade, doa a quem doer.</p>
+    <div class="news-rule"></div>
+    <span class="urgente">🚨 Urgente</span>
+    <h1>Assassino de Matheus é revelado: era Rogério — agora investigado por vários outros assassinatos</h1>
+    <p class="news-sub">O homem que chorava pelo amigo desaparecido, moderava as buscas e
+    apontava o dedo para um visitante misterioso era o próprio assassino. E Matheus não foi
+    o único: a inteligência policial descobriu o envolvimento de Rogério em vários outros
+    assassinatos e sumiços da região — ele está sendo investigado por todos eles. O
+    esconderijo dele em Salem, nos Estados Unidos, guardava o que ele escondia atrás da parede.</p>
+    <p class="news-byline">Da redação · com informações da inteligência policial · agora há pouco</p>
+
+    <p>Acaba de ser revelado o assassino de <b>Matheus</b>, desaparecido em 2024 depois de
+    entrar na mata à noite. O nome dele é <b>Rogério Santos</b> — o mesmo que criou o fórum
+    TRILHA FECHADA, postava homenagens ao amigo e jurava que um estranho estava por trás de tudo.
+    Agora, segundo a inteligência, ele é investigado pelo envolvimento em <b>vários outros
+    assassinatos</b> — casos de pessoas que sumiram na mata e nunca foram encontradas, tratados
+    até aqui como acidentes ou desaparecimentos sem explicação.</p>
+
+    <h2>Como ele fez</h2>
+    <p>Segundo a investigação, Rogério filmava as próprias vítimas e guardava os vídeos numa
+    pasta fechada. Quando os vídeos vazaram, Matheus — que tinha acesso antigo à pasta —
+    reconheceu a pedra, reconheceu a voz do amigo e confrontou Rogério: ou ele se entregava,
+    ou tudo iria para a polícia.</p>
+    <p>Rogério chamou Matheus para a pedra da entrada velha, às <b>22h</b>, dizendo que mostraria
+    “a verdade inteira”. Matheus foi. Nunca voltou. Depois, Rogério plantou as provas: a mochila
+    arrumada demais, o celular no lugar certo, as mensagens forjadas — uma história montada para
+    a polícia acreditar que o amigo tinha se perdido sozinho na mata.</p>
+    <p>Para desviar as suspeitas, ele criou o <b>visitante_404</b>: uma conta falsa que acusava,
+    insinuava e colocava todo mundo caçando um fantasma — enquanto o próprio Rogério moderava o
+    fórum, apagava o que não servia e chorava pelo amigo nas redes sociais. Ele acusava a si
+    mesmo para ninguém desconfiar dele.</p>
+    <p>A farsa caiu quando a perícia identificou a voz dele num dos vídeos e a inteligência
+    rastreou o celular até o esconderijo: a <b>Casa dos Sete Frontões, 115 Derby Street, Salem,
+    Massachusetts, EUA</b> — a casa de 1668 na cidade das bruxas, famosa pela escada secreta
+    atrás da parede. Foi lá que ele se escondeu. E foi lá que escondeu o resto.</p>
+
+    <h2>Não foi só o Matheus</h2>
+    <p>A investigação cruzou os vídeos, as fitas e a lista de nomes com os sumiços registrados
+    na região nos últimos anos. O padrão se repete: gente que entrou na mata à noite, coisas
+    arrumadas demais encontradas depois, nenhum corpo, nenhuma testemunha. Para a inteligência,
+    Rogério usava o fórum para acompanhar as buscas, saber o que a polícia tinha e plantar a
+    próxima história antes que alguém ligasse os casos. Ele está sendo investigado por cada um
+    desses assassinatos — e a lista ainda pode crescer.</p>
+
+    <h2>O que foi encontrado</h2>
+    <p>Atrás da parede da escada secreta, os agentes encontraram uma caixa de lata enferrujada.
+    Dentro dela:</p>
+    <ul>
+      <li><b>16 fitas numeradas</b>, uma para cada vídeo das vítimas dos outros assassinatos sob
+      investigação — a 17ª não estava na caixa;</li>
+      <li>uma <b>lista de nomes escrita à mão</b>, com o nome de Matheus riscado e um espaço em
+      branco embaixo, esperando o próximo;</li>
+      <li>o celular usado para operar a conta visitante_404;</li>
+      <li>e, junto com os itens, <b>uma carta</b>.</li>
+    </ul>
+    <p>A carta foi recolhida pela perícia e seu conteúdo foi liberado para publicação. É o último
+    documento do caso — e talvez o mais importante. Leia com calma. E leia sozinha.</p>
+
+    <section class="carta-box" aria-label="Carta encontrada">
+      <p class="tag">Documento liberado</p>
+      <p><b>A carta encontrada junto aos itens</b><br>Arquivo em PDF, hospedado no Google Drive.</p>
+      <a id="cartaLink" href="#" target="_blank" rel="noopener">📄 Ler a carta encontrada (PDF)</a>
+      <p id="cartaNota" role="status"></p>
     </section>
-    <button type="button" class="proof-back" id="proofBack">← voltar pra conversa</button>
+
+    <button type="button" class="news-back" id="newsBack">← voltar pra conversa</button>
   </main>
 </div>
 
@@ -770,17 +837,13 @@
   var gateView = document.getElementById("gateView");
   var siteView = document.getElementById("siteView");
   var chatView = document.getElementById("chatView");
-  var proofView = document.getElementById("proofView");
+  var newsView = document.getElementById("newsView");
   var form = document.getElementById("senhaForm");
   var input = document.getElementById("senhaInput");
   var error = document.getElementById("senhaError");
   var portao = document.getElementById("portao");
   var code = document.getElementById("code0017");
   var chatBack = document.getElementById("chatBack");
-  var provaForm = document.getElementById("provaForm");
-  var provaInput = document.getElementById("provaInput");
-  var provaErro = document.getElementById("provaErro");
-  var proofBack = document.getElementById("proofBack");
   var listView = document.getElementById("listView");
   var threadView = document.getElementById("threadView");
   var chatExit = document.getElementById("chatExit");
@@ -794,21 +857,28 @@
   var threadAvatar = document.getElementById("threadAvatar");
   var notif = document.getElementById("notif");
   var notifClose = document.getElementById("notifClose");
-  /* Codigo escondido no endereco do chat: numero da casa (115 Derby Street). */
-  var CODIGO_PROVA = "115";
+  /* Link do PDF da carta no Google Drive.
+     PREENCHER quando o PDF estiver pronto: cole aqui o link de compartilhamento.
+     Enquanto estiver vazio, o botao avisa que a carta ainda nao foi liberada. */
+  var CARTA_PDF_URL = "";
+  var newsNotif = document.getElementById("newsNotif");
+  var newsNotifClose = document.getElementById("newsNotifClose");
+  var newsBack = document.getElementById("newsBack");
+  var cartaLink = document.getElementById("cartaLink");
+  var cartaNota = document.getElementById("cartaNota");
 
   function show(view) {
     gateView.hidden = view !== gateView;
     siteView.hidden = view !== siteView;
     chatView.hidden = view !== chatView;
-    proofView.hidden = view !== proofView;
+    newsView.hidden = view !== newsView;
     listView.hidden = view !== listView;
     threadView.hidden = view !== threadView;
     document.title = view === siteView ? "Histórias da Mata — lendas, sumiços e casos da região"
       : view === chatView ? "ninguém apaga"
       : view === listView ? "Conversas"
       : view === threadView ? threadName.textContent
-      : view === proofView ? "a escada secreta" : "arquivo017";
+      : view === newsView ? "URGENTE — Jornal da Cidade" : "arquivo017";
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
 
@@ -829,23 +899,6 @@
   code.addEventListener("click", function () {
     show(chatView);
     chatBack.focus({preventScroll:true});
-  });
-
-  provaForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (provaInput.value.trim() === CODIGO_PROVA) {
-      provaErro.textContent = "";
-      show(proofView);
-      proofBack.focus({preventScroll:true});
-    } else {
-      provaErro.textContent = "código errado. lê o endereço de novo, inteiro.";
-      provaInput.select();
-    }
-  });
-
-  proofBack.addEventListener("click", function () {
-    show(chatView);
-    provaForm.scrollIntoView({ block: "center", behavior: "instant" });
   });
 
   chatBack.addEventListener("click", function () {
@@ -1002,6 +1055,7 @@
     renderList();
     renderThread(c);
     show(threadView);
+    if (id === "desconhecido" && notificacaoChegou) agendarNoticia();
     window.scrollTo({ top: document.body.scrollHeight, left: 0, behavior: "instant" });
   }
 
@@ -1029,12 +1083,20 @@
     notificacaoChegou = true;
     var c = CONVERSAS[CONVERSAS.length - 1]; /* número desconhecido */
     c.hora = "agora";
-    c.preview = "casa caiu pra você. sabemos que você está nesse endereço…";
-    c.naoLidas = conversaAberta === "desconhecido" ? 0 : 3;
+    c.preview = "Rogério, aqui é a inteligência. sabemos onde você está…";
+    c.naoLidas = conversaAberta === "desconhecido" ? 0 : 11;
     c.msgs = [
-      ["eles", "casa caiu pra você.", "agora"],
-      ["eles", "sabemos que você está nesse endereço. Casa dos Sete Frontões, 115 Derby Street, Salem, Massachusetts, EUA. a cidade das bruxas.", "agora"],
-      ["eles", "podem te encontrar aí. sai daí. por favor.", "agora"]
+      ["eles", "Rogério Santos. Aqui é a inteligência policial. Não apaga essa conversa, não troca de aparelho, não tenta fugir.", "agora"],
+      ["eles", "A casa caiu pra você. sabemos onde você está: Casa dos Sete Frontões, 115 Derby Street, Salem, Massachusetts, EUA. A cidade das bruxas não te escondeu.", "agora"],
+      ["eles", "Você está sendo monitorado agora. Cada rua em volta dessa casa já está coberta. Se você sair correndo, a gente pega você na esquina.", "agora"],
+      ["eles", "Temos os vídeos. Temos a sua voz neles. Temos o registro da pasta que o Matheus acessou antes de sumir.", "agora"],
+      ["eles", "E temos o visitante_404. Era você, Rogério. Você acusando você mesmo no seu próprio fórum pra desviar a investigação. Acabou a encenação.", "agora"],
+      ["eles", "Você chamou o Matheus pra pedra às 22h. Você plantou a mochila, o celular, as mensagens. A gente já sabe como você fez, passo a passo.", "agora"],
+      ["eles", "E não foi só ele. A gente descobriu o seu envolvimento em vários outros assassinatos, Rogério. Os sumiços na mata, as coisas arrumadas demais, os corpos que nunca apareceram — era você.", "agora"],
+      ["eles", "Você está sendo investigado por cada um deles. As fitas, a lista de nomes, os vídeos: tudo já está com a perícia. Cada nome daquela lista é um caso aberto contra você agora.", "agora"],
+      ["eles", "Escuta bem: se você não se entregar agora, a gente vai te pegar. Não é ameaça, é o que vai acontecer. Você não tem pra onde correr.", "agora"],
+      ["eles", "Sai da casa com as mãos visíveis, sem celular, sem nada escondido. Se tentar destruir qualquer prova, isso só piora a sua situação.", "agora"],
+      ["eles", "Última chance de se entregar por bem, Rogério. Responde essa mensagem. Agora.", "agora"]
     ];
     /* a conversa nova sobe pro topo da lista */
     CONVERSAS.splice(CONVERSAS.length - 1, 1);
@@ -1080,6 +1142,42 @@
     notif.classList.remove("show");
     setTimeout(function () { notif.hidden = true; }, 450);
   });
+
+  /* ===== depois da conversa da inteligencia: noticia urgente ===== */
+  var noticiaAgendada = false;
+  function agendarNoticia() {
+    if (noticiaAgendada) return;
+    noticiaAgendada = true;
+    setTimeout(function () {
+      newsNotif.hidden = false;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { newsNotif.classList.add("show"); });
+      });
+      if (navigator.vibrate) { try { navigator.vibrate([120, 60, 120, 60, 200]); } catch (e) {} }
+    }, 6000);
+  }
+  newsNotif.addEventListener("click", function (e) {
+    if (e.target === newsNotifClose) return;
+    newsNotif.classList.remove("show");
+    setTimeout(function () { newsNotif.hidden = true; }, 450);
+    show(newsView);
+  });
+  newsNotifClose.addEventListener("click", function (e) {
+    e.stopPropagation();
+    newsNotif.classList.remove("show");
+    setTimeout(function () { newsNotif.hidden = true; }, 450);
+  });
+  newsBack.addEventListener("click", function () {
+    abrirConversa("desconhecido");
+  });
+  if (CARTA_PDF_URL) {
+    cartaLink.href = CARTA_PDF_URL;
+  } else {
+    cartaLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      cartaNota.textContent = "a carta ainda não foi liberada pela redação. volta aqui depois.";
+    });
+  }
 
   renderList();
   setTimeout(function () { input.focus(); }, 120);
