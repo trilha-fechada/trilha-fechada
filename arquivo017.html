@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>arquivo017</title>
+<meta name="description" content="não comenta aqui.">
+<meta name="theme-color" content="#030504">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#030504;color:#aebbb0;
+    font-family:"Courier New",Courier,monospace;min-height:100%}
+  body{background:
+    radial-gradient(900px 420px at 50% -80px,rgba(46,74,52,.22),transparent 65%),
+    #030504}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+  .wrap{width:min(720px,92vw);margin:0 auto;padding:12vh 0 64px}
+  .kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#44554a;margin:0 0 18px}
+  h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(38px,10vw,64px);
+    color:#d7e6cf;margin:0 0 14px;line-height:1.05;
+    text-shadow:2px 0 rgba(255,60,60,.35),-2px 0 rgba(80,200,255,.25);
+    animation:flicker 3.8s steps(1) infinite}
+  @keyframes flicker{0%,92%,95%,100%{opacity:1}93%,96%{opacity:.5}}
+  .sub{font-size:14px;line-height:1.8;color:#7d8f80;margin:0 0 40px}
+  .card{border:1px solid #1e2a24;border-radius:10px;background:#050807;
+    padding:30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+  .card.shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  label{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#7d8f80;margin-bottom:10px}
+  input{width:100%;background:#020403;border:1px solid #33503a;border-radius:6px;
+    color:#e8f0e4;padding:14px;font-size:22px;text-align:center;letter-spacing:.45em;
+    outline:none;font-family:inherit}
+  input:focus{border-color:#7a2e2e}
+  .error{color:#ff9a8a;min-height:20px;font-size:13px;margin:12px 0 4px;text-align:center}
+  button{width:100%;background:none;border:1px solid #7a2e2e;color:#ffd2d2;border-radius:6px;
+    padding:14px 16px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+    cursor:pointer;font-family:inherit;margin-top:8px}
+  button:hover,button:focus-visible{background:#2a1010;color:#fff;outline:none}
+  .hint{margin-top:26px;font-size:12px;line-height:1.9;color:#44554a;text-align:center}
+  .morse{letter-spacing:.5em;color:#5f7263;font-size:15px}
+  #conteudo[hidden]{display:none}
+  .entry{border:1px solid #18231a;border-radius:8px;background:#050807;
+    padding:22px 22px 18px;margin-bottom:16px}
+  .entry h2{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#5f7263;margin:0 0 12px;font-weight:normal}
+  .entry p{font-size:14.5px;line-height:1.85;color:#c9d1d9;margin:0 0 1em}
+  .entry p:last-child{margin-bottom:0}
+  .riscado{text-decoration:line-through;text-decoration-color:#7a2e2e;color:#7d8f80}
+  .vazio{color:#44554a;letter-spacing:.3em}
+  .back{display:inline-block;margin-top:34px;color:#5f7263;font-size:12px;
+    letter-spacing:.18em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px}
+  .back:hover{color:#c9d1d9}
+  .foot{margin-top:56px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#2e3d33;text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">trilha fechada · parte que ninguém entra</p>
+  <h1>arquivo017</h1>
+  <p class="sub">você ouviu até o fim.<br>quase ninguém ouve.</p>
+
+  <section class="card" id="portao" aria-label="Senha do arquivo017">
+    <form id="senhaForm" autocomplete="off">
+      <label for="senhaInput">senha</label>
+      <input id="senhaInput" type="password" inputmode="numeric" placeholder="····" aria-label="Senha">
+      <p class="error" id="senhaError" role="alert"></p>
+      <button type="submit">entrar</button>
+    </form>
+    <p class="hint">a senha não está escrita em lugar nenhum.<br>
+    ela foi <span class="morse">apitada</span>.</p>
+  </section>
+
+  <section id="conteudo" hidden aria-label="Conteúdo do arquivo017">
+    <article class="entry">
+      <h2>registro 01 · pedra · 22h</h2>
+      <p>tudo foi montado. o tópico, o medo, as acusações.</p>
+      <p>até quem parecia estar caçando ele.</p>
+    </article>
+    <article class="entry">
+      <h2>registro 02 · lista</h2>
+      <p><span class="riscado">matheus</span></p>
+      <p><span class="riscado">— — — — — —</span></p>
+      <p class="vazio">_ _ _ _ _ _ _ _</p>
+      <p>o último nome ainda não foi escrito.</p>
+    </article>
+    <article class="entry">
+      <h2>registro 03</h2>
+      <p>se você chegou até aqui, ele já sabe seu nome.</p>
+      <p>não comenta lá dentro. não volta pra pedra às 22h.</p>
+    </article>
+    <a class="back" href="forum.html">← voltar pro fórum</a>
+  </section>
+
+  <p class="foot">não comenta aqui · 017</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  /* Senha vem do código Morse apitado no vídeo (só quem ouve até o fim). */
+  var SENHA = "4729";
+  var form = document.getElementById("senhaForm");
+  var input = document.getElementById("senhaInput");
+  var error = document.getElementById("senhaError");
+  var portao = document.getElementById("portao");
+  var conteudo = document.getElementById("conteudo");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (input.value.trim() === SENHA) {
+      portao.hidden = true;
+      conteudo.hidden = false;
+      window.scrollTo(0, 0);
+    } else {
+      error.textContent = "senha incorreta. ele ouviu você tentar.";
+      portao.classList.remove("shake");
+      void portao.offsetWidth;
+      portao.classList.add("shake");
+      input.select();
+    }
+  });
+  setTimeout(function () { input.focus(); }, 120);
+})();
+</script>
+</body>
+</html>
