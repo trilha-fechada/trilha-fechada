@@ -1115,6 +1115,7 @@
     CONVERSAS.unshift(c);
     renderList();
     if (conversaAberta === "desconhecido" && !threadView.hidden) {
+      agendarNoticia();
       renderThread(c);
       window.scrollTo({ top: document.body.scrollHeight, left: 0, behavior: "smooth" });
     }

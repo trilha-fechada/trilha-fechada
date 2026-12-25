@@ -297,7 +297,7 @@ body.cinema .letterbox{height:3.2vh}
 @keyframes secretsPulse{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.9;transform:scale(1.045)}}
 
 /* Atalho temporario de teste (criado via JS so com ENABLE_TEMP_PREVIEW) */
-.skip-all-btn{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));
+.skip-all-btn{position:fixed;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));
   z-index:30;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
   color:rgba(247,239,223,.78);background:rgba(10,16,30,.66);border:1px solid rgba(232,201,139,.38);
   border-radius:999px;padding:10px 16px;cursor:pointer;backdrop-filter:blur(8px);
@@ -12329,7 +12329,7 @@ window.BEBELLE_CONFIG = {
     var b = document.createElement("button");
     b.id = "skipLoginBtn"; b.className = "skip-all-btn"; b.type = "button";
     b.textContent = "Pular tudo → login";
-    b.style.bottom = "calc(62px + env(safe-area-inset-bottom))";
+    b.style.top = "calc(62px + env(safe-area-inset-top))";
     b.setAttribute("aria-label", "Pular tudo e ir direto para o login (teste)");
     document.body.appendChild(b);
     b.addEventListener("click", function () { openSocial(logged ? "app" : "login"); });
